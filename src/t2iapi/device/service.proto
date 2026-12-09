@@ -48,9 +48,10 @@ service DeviceService {
     rpc SendHello (google.protobuf.Empty) returns (BasicResponse);
 
     /*
-    Adjust the clock of the device with the provided handle as if it were set manually by a user.
+    Transition the clock of the device with the provided handle from a state where it is not manually set to a state
+    where it is set manually by a user.
      */
-    rpc SetClockManually (BasicHandleRequest) returns (BasicResponse);
+    rpc SetClockManuallyTransition (BasicHandleRequest) returns (BasicResponse);
 
     /*
     Set the device's (displayed) language to the given language.
